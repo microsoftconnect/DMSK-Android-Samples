@@ -65,8 +65,6 @@ android {
     }
 }
 
-apply from: '../../download-speechkit-aar.gradle'
-
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'androidx.appcompat:appcompat:1.8.0'
@@ -76,7 +74,7 @@ dependencies {
     implementation 'androidx.fragment:fragment-ktx:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
 
-    implementation files(project.ext.speechKitAarFile)
+    implementation 'com.microsoft:dragon-speechkit-android:7.0.16.1'
 
     implementation(platform("com.squareup.okhttp3:okhttp-bom:4.12.0"))
     implementation("com.squareup.okhttp3:okhttp-urlconnection")

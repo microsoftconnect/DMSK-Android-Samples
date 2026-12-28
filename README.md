@@ -6,9 +6,20 @@ This repository contains only Android SDK sample applications. The repository th
 
 The sample sources are synchronized with the Android SDK package **7.0.16.1**.
 
-All samples use the shared [SDK download script](samples/download-speechkit-aar.gradle) to download `NuanceSpeechAnywhere.aar` from the `main` branch of [DMSK-Android](https://github.com/microsoftconnect/DMSK-Android/tree/main). They use the latest Android SDK build available on that branch when first downloaded, rather than a pinned release or commit.
+The Android SDK is published to [Maven Central](https://central.sonatype.com/artifact/com.microsoft/dragon-speechkit-android) as `com.microsoft:dragon-speechkit-android`. The minimum version available on Maven Central is **7.0.16.1**. All samples consume the SDK from Maven Central:
 
-The AAR is cached in each sample project's `.gradle/downloaded-sdk/NuanceSpeechAnywhere-main.aar` file. To pick up a newer SDK build from `main`, delete that cached file in the relevant sample project and rebuild. A normal rebuild reuses the cached SDK.
+```groovy
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.microsoft:dragon-speechkit-android:7.0.16.1'
+}
+```
+
+The SDK's transitive dependencies (such as AndroidX, OkHttp, Jetpack Compose and the Kotlin standard library) are resolved automatically from its POM. To use a newer SDK release, update the version in the sample's `build.gradle`.
 
 The new [Compose UI sample](samples/src/dm_speechkitcomposeuisample) requires **Release 2026.4 (7.0 R1) or higher**. It is not compatible with earlier SDK releases.
 

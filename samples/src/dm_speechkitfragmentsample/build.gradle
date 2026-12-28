@@ -14,8 +14,6 @@ buildscript {
 }
 
 apply plugin: 'com.android.application'
-apply from: '../../download-speechkit-aar.gradle'
-
 
 android {
     defaultConfig {
@@ -49,7 +47,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.activity:activity:1.13.0'
     implementation 'androidx.fragment:fragment-ktx:1.9.0'
-    implementation files(project.ext.speechKitAarFile)
+    implementation 'com.microsoft:dragon-speechkit-android:7.0.16.1'
     implementation(platform("com.squareup.okhttp3:okhttp-bom:4.12.0"))
 
     // define any required OkHttp artifacts without version
